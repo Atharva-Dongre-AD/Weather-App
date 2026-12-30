@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "worker:dev": "tsx watch src/workers/monitoringWorker.ts",
-    "build": "npm --prefix ../.. --workspace=@atmos/shared run build && tsc -p tsconfig.json",
+    "build": "npm --prefix ../.. --workspace=@atmos/shared run build && tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
     "worker:start": "node dist/workers/monitoringWorker.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -13,6 +13,10 @@
   },
   "dependencies": {
     "@atmos/shared": "*",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.4",
+    "@types/web-push": "^3.6.4",
     "bullmq": "^5.41.4",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
@@ -23,18 +27,14 @@
     "mongoose": "^8.10.1",
     "pino": "^9.6.0",
     "pino-http": "^10.4.0",
+    "typescript": "^5.7.3",
     "web-push": "^3.6.7",
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@types/cors": "^2.8.17",
-    "@types/express": "^5.0.0",
-    "@types/node": "^22.13.4",
     "@types/supertest": "^6.0.2",
-    "@types/web-push": "^3.6.4",
     "supertest": "^7.0.0",
     "tsx": "^4.19.3",
-    "typescript": "^5.7.3",
     "vitest": "^3.0.7"
   }
 }
